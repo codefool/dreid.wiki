@@ -1,4 +1,5 @@
-`/*
+```cpp
+/*
 64-bits pops
 16-bytes (32 nibbles) in-order
 
@@ -32,4 +33,4 @@ for(int cnt(0); b64 && cnt < 64; ++cnt) {		// until we run out of bits
 	}
 	b64 >>= 1;
 }
-`Welcome to the chessgen wiki!
+```
