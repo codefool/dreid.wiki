@@ -28,7 +28,7 @@ struct PositionPacked {
 // pack/unpack lo and hi into/from 32-byte array
 
 struct Position {
-	PiecePointer b[8][8];
+	PiecePtrb[64];
 };
 
 
@@ -44,3 +44,9 @@ for(int cnt(0); b64 && cnt < 64; ++cnt) {		// until we run out of bits
 	b64 >>= 1;
 }
 ```
+
+1. There exists a set _P{p<sub>0</sub>, p<sub>1</sub>, ..., p<sub>i</sub>}_ that contains all legal chessboard positions.
+2. For each _p<sub>i</sub>_ there exists a set _M{m<sub>0</sub>, m<sub>1</sub>, ..., m<sub>j</sub>}_ of legal moves
+3. Applying m<sub>j</sub> to p<sub>i</sub> yields p<sub>k</sub>, noted as p<sub>i</sub>[m<sub>j</sub>] => p<sub>k</sub>
+
+
