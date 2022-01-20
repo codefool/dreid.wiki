@@ -50,3 +50,7 @@ for(int cnt(0); b64 && cnt < 64; ++cnt) {		// until we run out of bits
 3. Applying m<sub>j</sub> to p<sub>i</sub> yields p<sub>k</sub>, noted as p<sub>i</sub>[m<sub>j</sub>] => p<sub>k</sub>
 
 
+Any position P can contain at most 32 pieces. As a game progresses, at most one piece can be removed from the position. Hence, any transition result
+<i>p<sub>k</sub></i> will either have the same number of pieces as <i>p<sub>i</sub></i> or one less. We define a function C() that represents the number of pieces active in a given position. The first position is C(32), and the last possible position is C(2). As we start moving pieces around according to the Rules many other C(32) positions are generated, but captures result in C(31). The interesting property here is that C(n) can only result in another C(n) or a C(n-1). As all possible positions are represented in a directed cyclical graph, once all C(n) positions are resolved, they need to be considered anymore, as a C(n-1) cannot refer to any C(n) position. 
+
+We therefore can employ a strategy where we can exhaust consideration of all positions at a given C(), and then archive those since they can never be useful again. This allows us to archive results once all positions of a given C() are considered, and hence do not need to be accessible. This frees the necessity to have sufficient resources to contain all possible results during the run, and allows us to handle each position atomically.
