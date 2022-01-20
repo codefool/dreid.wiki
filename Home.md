@@ -48,6 +48,7 @@ for(int cnt(0); b64 && cnt < 64; ++cnt) {		// until we run out of bits
 1. There exists a set _P{p<sub>0</sub>, p<sub>1</sub>, ..., p<sub>i</sub>}_ that contains all legal chessboard positions.
 2. For each _p<sub>i</sub>_ there exists a set _M{m<sub>0</sub>, m<sub>1</sub>, ..., m<sub>j</sub>}_ of legal moves
 3. Applying m<sub>j</sub> to p<sub>i</sub> yields p<sub>k</sub>, noted as p<sub>i</sub>[m<sub>j</sub>] => p<sub>k</sub>
+4. The set of resulting positions for any given P is P'
 
 
 Any position P can contain at most 32 pieces. As a game progresses, at most one piece can be removed from the position. Hence, any transition result
@@ -60,3 +61,8 @@ While it would be cool to spawn an army of workers to generate all possible C(),
 1. Generate all <i>p<sub>k</sub></i> of C(n).
 2. Archive C(n) results to offline storage.
 3. Decrement n and go to step 1.
+
+Since the initial position P(0) is static, and white always plays first, we know that there are exactly 20 possible moves for white. This generates 20 unique positions for P(0), resulting in P'(P(0)). Additionally, for black, regardless of white's move, there are exactly 20 possible responses. This generates 20 unique positions for each of P'(P(0)). Hence, after one move for each side - there exists exactly 400 unique positions. On the next move, however, there become some situations where
+
+
+
