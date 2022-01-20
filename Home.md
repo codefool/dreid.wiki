@@ -54,3 +54,9 @@ Any position P can contain at most 32 pieces. As a game progresses, at most one 
 <i>p<sub>k</sub></i> will either have the same number of pieces as <i>p<sub>i</sub></i> or one less. We define a function C() that represents the number of pieces active in a given position. The first position is C(32), and the last possible position is C(2). As we start moving pieces around according to the Rules many other C(32) positions are generated, but captures result in C(31). The interesting property here is that C(n) can only result in another C(n) or a C(n-1). As all possible positions are represented in a directed cyclical graph, once all C(n) positions are resolved, they need to be considered anymore, as a C(n-1) cannot refer to any C(n) position. 
 
 We therefore can employ a strategy where we can exhaust consideration of all positions at a given C(), and then archive those since they can never be useful again. This allows us to archive results once all positions of a given C() are considered, and hence do not need to be accessible. This frees the necessity to have sufficient resources to contain all possible results during the run, and allows us to handle each position atomically.
+
+While it would be cool to spawn an army of workers to generate all possible C(), unfortunately C(n) <i>necessarily</i> generates C(n-1), hence each must be done sequentially. But, as each level of C() is exhausted, its results can be archived. It's tempting to setup a general work queue to process each position as it's generated without consideration of C(), but doing so would result in data bloat.
+
+1. Generate all <i>p<sub>k</sub></i> of C(n).
+2. Archive C(n) results to offline storage.
+3. Decrement n and go to step 1.
