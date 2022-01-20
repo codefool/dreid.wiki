@@ -28,7 +28,7 @@ struct PositionPacked {
 // pack/unpack lo and hi into/from 32-byte array
 
 struct Position {
-	PiecePtrb[64];
+	PiecePtr[64]; // use linear indexing for efficiency
 };
 
 
